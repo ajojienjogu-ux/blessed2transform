@@ -867,7 +867,7 @@ export default function App() {
     <Donate />
     <FAQ />
     <Forms />
-    <Contact />
+    
     <Footer onDonate={scrollToDonate} />
   </>);
 }
