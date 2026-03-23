@@ -619,7 +619,7 @@ function Navbar({ onDonate }) {
     window.addEventListener('scroll', fn);
     return () => window.removeEventListener('scroll', fn);
   }, []);
-  const links = [{ l: 'Home', h: '#home' }, { l: 'Our Work', h: '#programs' }, { l: 'About', h: '#about' }, { l: 'Founder', h: '#founder' }, { l: 'FAQ', h: '#faq' }];
+  const links = [{ l: 'Home', h: '#home' }, { l: 'Our Work', h: '#programs' }, { l: 'About', h: '#about' }, { l: 'Founder', h: '#founder' }, { l: 'FAQ', h: '#faq' }, { l: 'Get Involved', h: '/forms' }];
   return (<>
     <nav className={`nav ${solid ? 'solid' : ''}`}>
       <div className="nav-inner">
