@@ -831,29 +831,8 @@ function Forms() {
   </div></section>);
 }
 
-function Contact() {
-  const b={name:"",email:"",phone:"",subject:"",message:""};
-  const [f,sf]=useState(b);const[s,ss]=useState("idle");
-  const set=e=>sf(p=>({...p,[e.target.name]:e.target.value}));
-  const go=async e=>{e.preventDefault();ss("loading");try{await post("Contact Form",f);ss("done");}catch{ss("error");}};
-  return(<section className="contact-sec" id="contact"><div className="W">
-    <div className="sec-head rv"><div className="kicker center">Get In Touch</div><h2 className="sh">Contact Us</h2><p className="sb">Partner, volunteer, donate, or learn more — we'd love to hear from you.</p></div>
-    <div className="cgrid">
-      <div className="cinfo rl">{[{i:"📍",l:"Location",v:"Korogocho Slums, Nairobi, Kenya"},{i:"📧",l:"Email",v:"info@blessedtotransform.org"},{i:"📞",l:"Phone",v:"+254 713 314 522"},{i:"👩",l:"Founder",v:"gladys@blessedtotransform.org"},{i:"📱",l:"M-Pesa Till",v:"865368 — BLESSED TO TRANSFORM"}].map(c=><div className="cit" key={c.l}><div className="cico">{c.i}</div><div><h4>{c.l}</h4><p>{c.v}</p></div></div>)}</div>
-      {s==="done"?(
-        <div className="fsuccess rr" style={{alignSelf:"start"}}><span className="fsico">💜</span><h3 className="fstitle">Message Received!</h3><p className="fsmsg">Thank you. We'll respond within 48 hours.</p><button className="freset" onClick={()=>{sf(b);ss("idle");}}>Send another →</button></div>
-      ):(
-        <form className="cform rr" onSubmit={go}>
-          <div className="frow" style={{marginBottom:14}}><div className="fg3"><label className="flabel">Full Name<span className="r">*</span></label><input className="finp" name="name" placeholder="Your full name" value={f.name} onChange={set} required/></div><div className="fg3"><label className="flabel">Email<span className="r">*</span></label><input className="finp" name="email" type="email" placeholder="your@email.com" value={f.email} onChange={set} required/></div></div>
-          <div className="frow" style={{marginBottom:14}}><div className="fg3"><label className="flabel">Phone</label><input className="finp" name="phone" placeholder="+254 7XX XXX XXX" value={f.phone} onChange={set}/></div><div className="fg3"><label className="flabel">Subject<span className="r">*</span></label><select className="fsel" name="subject" value={f.subject} onChange={set} required><option value="" disabled>Select subject</option><option>I want to donate</option><option>Sponsor a child</option><option>Volunteer with BTT</option><option>Corporate partnership</option><option>Media enquiry</option><option>General question</option></select></div></div>
-          <div className="fg3" style={{marginBottom:16}}><label className="flabel">Message<span className="r">*</span></label><textarea className="fta" name="message" placeholder="How can we help, or how would you like to get involved?" value={f.message} onChange={set} required/></div>
-          {s==="error"&&<div className="ferr">Something went wrong. Please email info@blessedtotransform.org</div>}
-          <button className="fsub" disabled={s==="loading"}>{s==="loading"?"Sending…":"Send Message →"}</button>
-        </form>
-      )}
-    </div>
-  </div></section>);
-}
+
+
 
 function Footer({ onDonate }) {
   return(<footer className="footer">
