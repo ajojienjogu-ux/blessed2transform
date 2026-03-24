@@ -461,7 +461,7 @@ button{font-family:var(--fb)}
   .bento{display:flex;flex-direction:column}
   .bm{min-height:320px}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .prog-grid,.why-grid{grid-template-columns:1fr}
+  .prog-grid,.why-grid,.team-grid{grid-template-columns:1fr}
   .donate-grid{grid-template-columns:1fr}
   .logo-grid{grid-template-columns:repeat(3,1fr)}
   .fg2,.cgrid{grid-template-columns:1fr;gap:48px}
