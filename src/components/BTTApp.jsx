@@ -660,7 +660,8 @@ function Navbar({ onDonate }) {
   </>);
 }
 
-function Hero({ onDonate }) {
+function Hero() {
+  const navigate = useNavigate();
   return(
     <section className="hero" id="home">
       <div className="hero-orb"/>
@@ -669,8 +670,8 @@ function Hero({ onDonate }) {
         <h1>Touching Lives<em>Through Love</em></h1>
         <p className="hsub">Transforming children and young people in Kenya's most marginalized communities through feeding, education, mentorship, and economic empowerment.</p>
         <div className="hbts">
-          <button className="bg" onClick={onDonate}>Support a Child Today</button>
-          <a href="#programs" className="bo2">Discover Our Work →</a>
+          <button className="bg" onClick={()=>{navigate('/donate');window.scrollTo(0,0);}}>Support a Child Today</button>
+          <span className="bo2" style={{cursor:'pointer'}} onClick={()=>{navigate('/programs');window.scrollTo(0,0);}}>Discover Our Work →</span>
         </div>
       </div>
       <div className="hr">
