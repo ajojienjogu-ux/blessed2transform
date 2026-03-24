@@ -898,7 +898,7 @@ export function Layout({ children }) {
 }
 
 /* ─── EXPORTED SECTIONS ────────────────────────────────────────── */
-export { Hero, Ticker, Stats, About, Programs, Gallery, Videos, Founder, WhyUs, Partners, Donate, FAQ, Forms };
+export { Hero, Ticker, Stats, About, Programs, Gallery, Videos, Founder, WhyUs, Partners, Donate, FAQ, Forms, Team };
 
 /* ─── ROOT (Home page) ─────────────────────────────────────────── */
 export default function App() {

@@ -33,6 +33,7 @@ const App = () => (
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/why" element={<WhyPage />} />
           <Route path="/get-involved" element={<GetInvolvedPage />} />
+          <Route path="/team" element={<TeamPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
