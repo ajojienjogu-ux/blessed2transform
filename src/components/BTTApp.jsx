@@ -407,6 +407,18 @@ button{font-family:var(--fb)}
 .freset{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--pu);font-family:var(--fb);font-weight:600;font-size:14px;padding:10px 22px;border-radius:50px;border:1.5px solid var(--pu);cursor:pointer;transition:all .2s}
 .freset:hover{background:var(--pu);color:#fff}
 
+/* TEAM */
+.team-sec{padding:96px 0}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.team-card{background:#fff;border:1px solid var(--bo);border-radius:22px;overflow:hidden;text-align:center;transition:transform .3s var(--ease),box-shadow .3s}
+.team-card:hover{transform:translateY(-6px);box-shadow:var(--shh)}
+.team-img{width:100%;height:260px;object-fit:cover;display:block;background:var(--bg)}
+.team-info{padding:20px 18px}
+.team-info h3{font-family:var(--fh);font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+.team-info p{font-size:13px;color:var(--mu);line-height:1.5}
+.team-info .team-role{font-size:12px;color:var(--pk);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.team-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:260px;background:linear-gradient(135deg,rgba(247,37,133,.08),rgba(114,9,183,.08));font-size:64px}
+
 /* CONTACT */
 .contact-sec{padding:96px 0}
 .cgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start}
