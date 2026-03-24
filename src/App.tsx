@@ -12,6 +12,7 @@ import DonatePage from "./pages/DonatePage.tsx";
 import FaqPage from "./pages/FaqPage.tsx";
 import WhyPage from "./pages/WhyPage.tsx";
 import GetInvolvedPage from "./pages/GetInvolvedPage.tsx";
+import TeamPage from "./pages/TeamPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/why" element={<WhyPage />} />
           <Route path="/get-involved" element={<GetInvolvedPage />} />
+          <Route path="/team" element={<TeamPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

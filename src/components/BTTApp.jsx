@@ -188,12 +188,8 @@ button{font-family:var(--fb)}
 .nl2{font-size:14px;font-weight:500;color:var(--mu);padding:7px 14px;border-radius:8px;transition:all .2s;cursor:pointer;text-decoration:none}
 .nl2:hover{color:var(--pu);background:rgba(114,9,183,.06)}
 .nr{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
-.ham span{display:block;width:22px;height:2px;background:var(--tx);border-radius:1px;transition:all .3s}
-.mob{display:none;position:fixed;top:68px;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(20px);padding:16px clamp(16px,4vw,48px) 24px;flex-direction:column;gap:4px;border-top:1px solid var(--bo);z-index:998;box-shadow:0 16px 48px rgba(0,0,0,.08)}
-.mob.open{display:flex}
-.ma{font-size:15px;font-weight:500;color:var(--mu);padding:12px 0;border-bottom:1px solid var(--bo);display:block;transition:color .2s;text-decoration:none}
-.ma:hover{color:var(--pu)}
+.ham{display:none}
+.mob{display:none}
 
 /* HERO */
 .hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;padding-top:68px;overflow:hidden;position:relative}
@@ -411,6 +407,18 @@ button{font-family:var(--fb)}
 .freset{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--pu);font-family:var(--fb);font-weight:600;font-size:14px;padding:10px 22px;border-radius:50px;border:1.5px solid var(--pu);cursor:pointer;transition:all .2s}
 .freset:hover{background:var(--pu);color:#fff}
 
+/* TEAM */
+.team-sec{padding:96px 0}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.team-card{background:#fff;border:1px solid var(--bo);border-radius:22px;overflow:hidden;text-align:center;transition:transform .3s var(--ease),box-shadow .3s}
+.team-card:hover{transform:translateY(-6px);box-shadow:var(--shh)}
+.team-img{width:100%;height:260px;object-fit:cover;display:block;background:var(--bg)}
+.team-info{padding:20px 18px}
+.team-info h3{font-family:var(--fh);font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+.team-info p{font-size:13px;color:var(--mu);line-height:1.5}
+.team-info .team-role{font-size:12px;color:var(--pk);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.team-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:260px;background:linear-gradient(135deg,rgba(247,37,133,.08),rgba(114,9,183,.08));font-size:64px}
+
 /* CONTACT */
 .contact-sec{padding:96px 0}
 .cgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start}
@@ -446,14 +454,14 @@ button{font-family:var(--fb)}
   .yt-card.featured{grid-row:auto}
 }
 @media(max-width:960px){
-  .nlinks,.nr>.bg{display:none}.ham{display:flex}
+  .nlinks{gap:0}.nl2{padding:5px 8px;font-size:12px}
   .hero{grid-template-columns:1fr}
   .hr{height:55vw;min-height:260px}.hr img{min-height:unset}
   .hl{padding:48px clamp(16px,4vw,48px)}
   .bento{display:flex;flex-direction:column}
   .bm{min-height:320px}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .prog-grid,.why-grid{grid-template-columns:1fr}
+  .prog-grid,.why-grid,.team-grid{grid-template-columns:1fr}
   .donate-grid{grid-template-columns:1fr}
   .logo-grid{grid-template-columns:repeat(3,1fr)}
   .fg2,.cgrid{grid-template-columns:1fr;gap:48px}
@@ -464,6 +472,8 @@ button{font-family:var(--fb)}
   .frow{grid-template-columns:1fr}
 }
 @media(max-width:540px){
+  .nlinks{flex-wrap:wrap;justify-content:center}.nl2{padding:4px 6px;font-size:11px}
+  .nln{display:none}
   .logo-grid{grid-template-columns:repeat(2,1fr)}
   .fgrid{grid-template-columns:1fr}
   .fbot{flex-direction:column;text-align:center}
@@ -471,6 +481,7 @@ button{font-family:var(--fb)}
   .amts{grid-template-columns:repeat(2,1fr)}
   .hero h1{font-size:40px}
   .fcard{padding:24px 18px}
+  .team-grid{grid-template-columns:1fr 1fr}
 }
 `;
 
@@ -635,29 +646,24 @@ const FORM_MAP = { contact:<ContactForm/>, donation:<DonationForm/>, volunteer:<
 
 /* ─── SECTIONS ─────────────────────────────────────────────────── */
 
-function Navbar({ onDonate }) {
+function Navbar() {
   const [on,so]=useState(false);
-  const [mob,sm]=useState(false);
   const navigate = useNavigate();
   useEffect(()=>{const f=()=>so(window.scrollY>50);window.addEventListener('scroll',f);return()=>window.removeEventListener('scroll',f);},[]);
-  const links=[{l:'Home',h:'/'},{l:'Our Work',h:'/programs'},{l:'About',h:'/about'},{l:'Gallery',h:'/gallery'},{l:'Watch Us',h:'/videos'},{l:'Why Us',h:'/why'},{l:'FAQ',h:'/faq'},{l:'Get Involved',h:'/get-involved'}];
-  const go = (h) => { sm(false); navigate(h); window.scrollTo(0,0); };
-  return(<>
+  const links=[{l:'Home',h:'/'},{l:'Our Work',h:'/programs'},{l:'About',h:'/about'},{l:'Our Team',h:'/team'},{l:'Gallery',h:'/gallery'},{l:'Watch Us',h:'/videos'},{l:'Why Us',h:'/why'},{l:'FAQ',h:'/faq'},{l:'Get Involved',h:'/get-involved'}];
+  const go = (h) => { navigate(h); window.scrollTo(0,0); };
+  return(
     <nav className={`nav ${on?'on':''}`}>
       <div className="ni">
         <span className="nlogo" onClick={()=>go('/')} style={{cursor:'pointer'}}><div className="nli"><img src={IMG_LOGO} alt="BTT"/></div><span className="nln">Blessed to Transform</span></span>
         <div className="nlinks">{links.map(x=><span key={x.l} onClick={()=>go(x.h)} className="nl2" style={{cursor:'pointer'}}>{x.l}</span>)}</div>
         <div className="nr">
           <button className="bg" onClick={()=>go('/donate')} style={{padding:"10px 22px",fontSize:13}}>Donate ♥</button>
-          <button className="ham" onClick={()=>sm(o=>!o)} aria-label="Menu"><span/><span/><span/></button>
         </div>
       </div>
     </nav>
-    <div className={`mob ${mob?'open':''}`}>
-      {links.map(x=><span key={x.l} className="ma" onClick={()=>go(x.h)} style={{cursor:'pointer'}}>{x.l}</span>)}
-      <button className="bg" style={{marginTop:10,justifyContent:'center',width:'100%'}} onClick={()=>go('/donate')}>Donate ♥</button>
-    </div>
-  </>);
+  );
+}
 }
 
 function Hero() {
@@ -802,7 +808,38 @@ function Partners() {
   </div></section>);
 }
 
-function Donate() {
+const TEAM_MEMBERS = [
+  { name: "Gladys Wanjiku", role: "Founder & Chairperson", emoji: "👩‍💼" },
+  { name: "Coming Soon", role: "Team Member", emoji: "🧑" },
+  { name: "Coming Soon", role: "Team Member", emoji: "🧑" },
+  { name: "Coming Soon", role: "Team Member", emoji: "🧑" },
+];
+
+function Team() {
+  return (
+    <section className="team-sec S" id="team">
+      <div className="W">
+        <div className="sec-head rv">
+          <div className="kicker center">Our People</div>
+          <h2 className="sh">Meet Our Team</h2>
+          <p className="sb">The passionate individuals behind Blessed to Transform — united by love for Korogocho's children.</p>
+        </div>
+        <div className="team-grid">
+          {TEAM_MEMBERS.map((m, i) => (
+            <div className={`team-card rv d${i + 1}`} key={m.name + i}>
+              <div className="team-placeholder">{m.emoji}</div>
+              <div className="team-info">
+                <h3>{m.name}</h3>
+                <p className="team-role">{m.role}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
   return(<section className="donate-sec" id="donate"><div className="donate-inner">
     <div className="kicker center">Support Our Work</div>
     <h2 className="sh">Be the Change</h2>
@@ -844,7 +881,7 @@ function Footer() {
     <div className="fcta-band"><div className="fcb-t"><h3>Ready to make a difference?</h3><p>Join hundreds of supporters transforming lives in Korogocho — one child at a time.</p></div><div className="fcb-b"><button className="bw" onClick={()=>go('/donate')}>Donate Now ♥</button><a href={YT_CHANNEL} target="_blank" rel="noreferrer" className="byt" style={{justifyContent:"center"}}><svg width="16" height="12" viewBox="0 0 20 14" fill="white"><path d="M19.6 2.2C19.4 1.5 18.8.9 18.1.7 16.5.3 10 .3 10 .3s-6.5 0-8.1.4C1.2.9.6 1.5.4 2.2 0 3.8 0 7 0 7s0 3.2.4 4.8c.2.7.8 1.3 1.5 1.5C3.5 13.7 10 13.7 10 13.7s6.5 0 8.1-.4c.7-.2 1.3-.8 1.5-1.5.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM8 10V4l5.5 3L8 10z"/></svg>Subscribe on YouTube</a></div></div>
     <div className="fgrid">
       <div className="fbrand"><span className="flogo" onClick={()=>go('/')} style={{cursor:'pointer'}}><div className="fli"><img src={IMG_LOGO} alt="logo"/></div>Blessed to Transform</span><p>Registered NGO transforming the lives of children and young people in Korogocho slums since 2016. Touching lives through love.</p><p className="fm2">"I Can Be the Change"</p></div>
-      <div className="fcol"><h4>Navigate</h4><ul>{[["Home","/"],[" Our Work","/programs"],["About Us","/about"],["Gallery","/gallery"],["Watch Us","/videos"],["Why Us","/why"],["FAQ","/faq"],["Get Involved","/get-involved"]].map(([l,h])=><li key={l}><span style={{cursor:'pointer'}} onClick={()=>go(h)}>{l}</span></li>)}</ul></div>
+      <div className="fcol"><h4>Navigate</h4><ul>{[["Home","/"],[" Our Work","/programs"],["About Us","/about"],["Our Team","/team"],["Gallery","/gallery"],["Watch Us","/videos"],["Why Us","/why"],["FAQ","/faq"],["Get Involved","/get-involved"]].map(([l,h])=><li key={l}><span style={{cursor:'pointer'}} onClick={()=>go(h)}>{l}</span></li>)}</ul></div>
       <div className="fcol"><h4>Programs</h4><ul>{["Health Programme","Education Programme","Economic Empowerment","Mental Health & Wellness"].map(p=><li key={p}><span style={{cursor:'pointer'}} onClick={()=>go('/programs')}>{p}</span></li>)}</ul></div>
       <div className="fcol"><h4>Contact</h4><div className="fci2">📍 Korogocho Slums, Nairobi</div><div className="fci2">📞 +254 713 314 522</div><div className="fci2">📧 info@blessedtotransform.org</div><div style={{marginTop:14}}><div style={{fontSize:11,color:"rgba(255,255,255,.28)",fontWeight:700,letterSpacing:".1em",textTransform:"uppercase",marginBottom:6}}>M-Pesa Donation</div><div className="fci2">📱 Till No: 865368</div></div></div>
     </div>
@@ -864,7 +901,7 @@ export function Layout({ children }) {
 }
 
 /* ─── EXPORTED SECTIONS ────────────────────────────────────────── */
-export { Hero, Ticker, Stats, About, Programs, Gallery, Videos, Founder, WhyUs, Partners, Donate, FAQ, Forms };
+export { Hero, Ticker, Stats, About, Programs, Gallery, Videos, Founder, WhyUs, Partners, Donate, FAQ, Forms, Team };
 
 /* ─── ROOT (Home page) ─────────────────────────────────────────── */
 export default function App() {
