@@ -643,29 +643,24 @@ const FORM_MAP = { contact:<ContactForm/>, donation:<DonationForm/>, volunteer:<
 
 /* ─── SECTIONS ─────────────────────────────────────────────────── */
 
-function Navbar({ onDonate }) {
+function Navbar() {
   const [on,so]=useState(false);
-  const [mob,sm]=useState(false);
   const navigate = useNavigate();
   useEffect(()=>{const f=()=>so(window.scrollY>50);window.addEventListener('scroll',f);return()=>window.removeEventListener('scroll',f);},[]);
-  const links=[{l:'Home',h:'/'},{l:'Our Work',h:'/programs'},{l:'About',h:'/about'},{l:'Gallery',h:'/gallery'},{l:'Watch Us',h:'/videos'},{l:'Why Us',h:'/why'},{l:'FAQ',h:'/faq'},{l:'Get Involved',h:'/get-involved'}];
-  const go = (h) => { sm(false); navigate(h); window.scrollTo(0,0); };
-  return(<>
+  const links=[{l:'Home',h:'/'},{l:'Our Work',h:'/programs'},{l:'About',h:'/about'},{l:'Our Team',h:'/team'},{l:'Gallery',h:'/gallery'},{l:'Watch Us',h:'/videos'},{l:'Why Us',h:'/why'},{l:'FAQ',h:'/faq'},{l:'Get Involved',h:'/get-involved'}];
+  const go = (h) => { navigate(h); window.scrollTo(0,0); };
+  return(
     <nav className={`nav ${on?'on':''}`}>
       <div className="ni">
         <span className="nlogo" onClick={()=>go('/')} style={{cursor:'pointer'}}><div className="nli"><img src={IMG_LOGO} alt="BTT"/></div><span className="nln">Blessed to Transform</span></span>
         <div className="nlinks">{links.map(x=><span key={x.l} onClick={()=>go(x.h)} className="nl2" style={{cursor:'pointer'}}>{x.l}</span>)}</div>
         <div className="nr">
           <button className="bg" onClick={()=>go('/donate')} style={{padding:"10px 22px",fontSize:13}}>Donate ♥</button>
-          <button className="ham" onClick={()=>sm(o=>!o)} aria-label="Menu"><span/><span/><span/></button>
         </div>
       </div>
     </nav>
-    <div className={`mob ${mob?'open':''}`}>
-      {links.map(x=><span key={x.l} className="ma" onClick={()=>go(x.h)} style={{cursor:'pointer'}}>{x.l}</span>)}
-      <button className="bg" style={{marginTop:10,justifyContent:'center',width:'100%'}} onClick={()=>go('/donate')}>Donate ♥</button>
-    </div>
-  </>);
+  );
+}
 }
 
 function Hero() {
