@@ -472,6 +472,8 @@ button{font-family:var(--fb)}
   .frow{grid-template-columns:1fr}
 }
 @media(max-width:540px){
+  .nlinks{flex-wrap:wrap;justify-content:center}.nl2{padding:4px 6px;font-size:11px}
+  .nln{display:none}
   .logo-grid{grid-template-columns:repeat(2,1fr)}
   .fgrid{grid-template-columns:1fr}
   .fbot{flex-direction:column;text-align:center}
@@ -479,6 +481,7 @@ button{font-family:var(--fb)}
   .amts{grid-template-columns:repeat(2,1fr)}
   .hero h1{font-size:40px}
   .fcard{padding:24px 18px}
+  .team-grid{grid-template-columns:1fr 1fr}
 }
 `;
 
