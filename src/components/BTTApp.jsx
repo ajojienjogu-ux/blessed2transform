@@ -64,6 +64,7 @@ const ALL_PARTNERS = [
   { img: LOGO_P2024_009_JPG, name: "JAW Droppin Ent", cat: "2024" },
 ];
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 
 /* ═══════════════════════════════════════════════════════════════════
    BLESSED TO TRANSFORM — DEFINITIVE FINAL BUILD
