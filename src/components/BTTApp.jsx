@@ -188,12 +188,8 @@ button{font-family:var(--fb)}
 .nl2{font-size:14px;font-weight:500;color:var(--mu);padding:7px 14px;border-radius:8px;transition:all .2s;cursor:pointer;text-decoration:none}
 .nl2:hover{color:var(--pu);background:rgba(114,9,183,.06)}
 .nr{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
-.ham span{display:block;width:22px;height:2px;background:var(--tx);border-radius:1px;transition:all .3s}
-.mob{display:none;position:fixed;top:68px;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(20px);padding:16px clamp(16px,4vw,48px) 24px;flex-direction:column;gap:4px;border-top:1px solid var(--bo);z-index:998;box-shadow:0 16px 48px rgba(0,0,0,.08)}
-.mob.open{display:flex}
-.ma{font-size:15px;font-weight:500;color:var(--mu);padding:12px 0;border-bottom:1px solid var(--bo);display:block;transition:color .2s;text-decoration:none}
-.ma:hover{color:var(--pu)}
+.ham{display:none}
+.mob{display:none}
 
 /* HERO */
 .hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;padding-top:68px;overflow:hidden;position:relative}
