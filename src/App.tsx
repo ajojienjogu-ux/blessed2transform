@@ -4,6 +4,14 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
+import ProgramsPage from "./pages/ProgramsPage.tsx";
+import AboutPage from "./pages/AboutPage.tsx";
+import GalleryPage from "./pages/GalleryPage.tsx";
+import VideosPage from "./pages/VideosPage.tsx";
+import DonatePage from "./pages/DonatePage.tsx";
+import FaqPage from "./pages/FaqPage.tsx";
+import WhyPage from "./pages/WhyPage.tsx";
+import GetInvolvedPage from "./pages/GetInvolvedPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -16,7 +24,14 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/programs" element={<ProgramsPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/videos" element={<VideosPage />} />
+          <Route path="/donate" element={<DonatePage />} />
+          <Route path="/faq" element={<FaqPage />} />
+          <Route path="/why" element={<WhyPage />} />
+          <Route path="/get-involved" element={<GetInvolvedPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
