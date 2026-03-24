@@ -442,7 +442,7 @@ button{font-family:var(--fb)}
   .yt-card.featured{grid-row:auto}
 }
 @media(max-width:960px){
-  .nlinks,.nr>.bg{display:none}.ham{display:flex}
+  .nlinks{gap:0}.nl2{padding:5px 8px;font-size:12px}
   .hero{grid-template-columns:1fr}
   .hr{height:55vw;min-height:260px}.hr img{min-height:unset}
   .hl{padding:48px clamp(16px,4vw,48px)}
