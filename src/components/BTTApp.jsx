@@ -64,6 +64,7 @@ const ALL_PARTNERS = [
   { img: LOGO_P2024_009_JPG, name: "JAW Droppin Ent", cat: "2024" },
 ];
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 
 /* ═══════════════════════════════════════════════════════════════════
    BLESSED TO TRANSFORM — DEFINITIVE FINAL BUILD
@@ -637,28 +638,30 @@ const FORM_MAP = { contact:<ContactForm/>, donation:<DonationForm/>, volunteer:<
 function Navbar({ onDonate }) {
   const [on,so]=useState(false);
   const [mob,sm]=useState(false);
+  const navigate = useNavigate();
   useEffect(()=>{const f=()=>so(window.scrollY>50);window.addEventListener('scroll',f);return()=>window.removeEventListener('scroll',f);},[]);
-  const links=[{l:'Home',h:'#home'},{l:'Our Work',h:'#programs'},{l:'About',h:'#about'},{l:'Watch Us',h:'#videos'},{l:'Why Us',h:'#why'},{l:'FAQ',h:'#faq'},{l:'Get Involved',h:'#forms'}];
+  const links=[{l:'Home',h:'/'},{l:'Our Work',h:'/programs'},{l:'About',h:'/about'},{l:'Gallery',h:'/gallery'},{l:'Watch Us',h:'/videos'},{l:'Why Us',h:'/why'},{l:'FAQ',h:'/faq'},{l:'Get Involved',h:'/get-involved'}];
+  const go = (h) => { sm(false); navigate(h); window.scrollTo(0,0); };
   return(<>
     <nav className={`nav ${on?'on':''}`}>
       <div className="ni">
-        <a href="#home" className="nlogo"><div className="nli"><img src={IMG_LOGO} alt="BTT"/></div><span className="nln">Blessed to Transform</span></a>
-        <div className="nlinks">{links.map(x=><a key={x.l} href={x.h} className="nl2">{x.l}</a>)}</div>
+        <span className="nlogo" onClick={()=>go('/')} style={{cursor:'pointer'}}><div className="nli"><img src={IMG_LOGO} alt="BTT"/></div><span className="nln">Blessed to Transform</span></span>
+        <div className="nlinks">{links.map(x=><span key={x.l} onClick={()=>go(x.h)} className="nl2" style={{cursor:'pointer'}}>{x.l}</span>)}</div>
         <div className="nr">
-          <button className="bg" onClick={onDonate} style={{padding:"10px 22px",fontSize:13}}>Donate ♥</button>
+          <button className="bg" onClick={()=>go('/donate')} style={{padding:"10px 22px",fontSize:13}}>Donate ♥</button>
           <button className="ham" onClick={()=>sm(o=>!o)} aria-label="Menu"><span/><span/><span/></button>
         </div>
       </div>
     </nav>
     <div className={`mob ${mob?'open':''}`}>
-      {links.map(x=><a key={x.l} href={x.h} className="ma" onClick={()=>sm(false)}>{x.l}</a>)}
-      <a href="#contact" className="ma" onClick={()=>sm(false)}>Contact</a>
-      <button className="bg" style={{marginTop:10,justifyContent:'center',width:'100%'}} onClick={()=>{sm(false);onDonate();}}>Donate ♥</button>
+      {links.map(x=><span key={x.l} className="ma" onClick={()=>go(x.h)} style={{cursor:'pointer'}}>{x.l}</span>)}
+      <button className="bg" style={{marginTop:10,justifyContent:'center',width:'100%'}} onClick={()=>go('/donate')}>Donate ♥</button>
     </div>
   </>);
 }
 
-function Hero({ onDonate }) {
+function Hero() {
+  const navigate = useNavigate();
   return(
     <section className="hero" id="home">
       <div className="hero-orb"/>
@@ -667,8 +670,8 @@ function Hero({ onDonate }) {
         <h1>Touching Lives<em>Through Love</em></h1>
         <p className="hsub">Transforming children and young people in Kenya's most marginalized communities through feeding, education, mentorship, and economic empowerment.</p>
         <div className="hbts">
-          <button className="bg" onClick={onDonate}>Support a Child Today</button>
-          <a href="#programs" className="bo2">Discover Our Work →</a>
+          <button className="bg" onClick={()=>{navigate('/donate');window.scrollTo(0,0);}}>Support a Child Today</button>
+          <span className="bo2" style={{cursor:'pointer'}} onClick={()=>{navigate('/programs');window.scrollTo(0,0);}}>Discover Our Work →</span>
         </div>
       </div>
       <div className="hr">
@@ -834,40 +837,42 @@ function Forms() {
 
 
 
-function Footer({ onDonate }) {
+function Footer() {
+  const navigate = useNavigate();
+  const go = (h) => { navigate(h); window.scrollTo(0,0); };
   return(<footer className="footer">
-    <div className="fcta-band"><div className="fcb-t"><h3>Ready to make a difference?</h3><p>Join hundreds of supporters transforming lives in Korogocho — one child at a time.</p></div><div className="fcb-b"><button className="bw" onClick={onDonate}>Donate Now ♥</button><a href={YT_CHANNEL} target="_blank" rel="noreferrer" className="byt" style={{justifyContent:"center"}}><svg width="16" height="12" viewBox="0 0 20 14" fill="white"><path d="M19.6 2.2C19.4 1.5 18.8.9 18.1.7 16.5.3 10 .3 10 .3s-6.5 0-8.1.4C1.2.9.6 1.5.4 2.2 0 3.8 0 7 0 7s0 3.2.4 4.8c.2.7.8 1.3 1.5 1.5C3.5 13.7 10 13.7 10 13.7s6.5 0 8.1-.4c.7-.2 1.3-.8 1.5-1.5.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM8 10V4l5.5 3L8 10z"/></svg>Subscribe on YouTube</a></div></div>
+    <div className="fcta-band"><div className="fcb-t"><h3>Ready to make a difference?</h3><p>Join hundreds of supporters transforming lives in Korogocho — one child at a time.</p></div><div className="fcb-b"><button className="bw" onClick={()=>go('/donate')}>Donate Now ♥</button><a href={YT_CHANNEL} target="_blank" rel="noreferrer" className="byt" style={{justifyContent:"center"}}><svg width="16" height="12" viewBox="0 0 20 14" fill="white"><path d="M19.6 2.2C19.4 1.5 18.8.9 18.1.7 16.5.3 10 .3 10 .3s-6.5 0-8.1.4C1.2.9.6 1.5.4 2.2 0 3.8 0 7 0 7s0 3.2.4 4.8c.2.7.8 1.3 1.5 1.5C3.5 13.7 10 13.7 10 13.7s6.5 0 8.1-.4c.7-.2 1.3-.8 1.5-1.5.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM8 10V4l5.5 3L8 10z"/></svg>Subscribe on YouTube</a></div></div>
     <div className="fgrid">
-      <div className="fbrand"><a href="#home" className="flogo"><div className="fli"><img src={IMG_LOGO} alt="logo"/></div>Blessed to Transform</a><p>Registered NGO transforming the lives of children and young people in Korogocho slums since 2016. Touching lives through love.</p><p className="fm2">"I Can Be the Change"</p></div>
-      <div className="fcol"><h4>Navigate</h4><ul>{[["Home","#home"],["Our Work","#programs"],["About Us","#about"],["Watch Us","#videos"],["Why Us","#why"],["FAQ","#faq"],["Get Involved","#forms"]].map(([l,h])=><li key={l}><a href={h}>{l}</a></li>)}</ul></div>
-      <div className="fcol"><h4>Programs</h4><ul>{["Health Programme","Education Programme","Economic Empowerment","Mental Health & Wellness"].map(p=><li key={p}><a href="#programs">{p}</a></li>)}</ul></div>
+      <div className="fbrand"><span className="flogo" onClick={()=>go('/')} style={{cursor:'pointer'}}><div className="fli"><img src={IMG_LOGO} alt="logo"/></div>Blessed to Transform</span><p>Registered NGO transforming the lives of children and young people in Korogocho slums since 2016. Touching lives through love.</p><p className="fm2">"I Can Be the Change"</p></div>
+      <div className="fcol"><h4>Navigate</h4><ul>{[["Home","/"],[" Our Work","/programs"],["About Us","/about"],["Gallery","/gallery"],["Watch Us","/videos"],["Why Us","/why"],["FAQ","/faq"],["Get Involved","/get-involved"]].map(([l,h])=><li key={l}><span style={{cursor:'pointer'}} onClick={()=>go(h)}>{l}</span></li>)}</ul></div>
+      <div className="fcol"><h4>Programs</h4><ul>{["Health Programme","Education Programme","Economic Empowerment","Mental Health & Wellness"].map(p=><li key={p}><span style={{cursor:'pointer'}} onClick={()=>go('/programs')}>{p}</span></li>)}</ul></div>
       <div className="fcol"><h4>Contact</h4><div className="fci2">📍 Korogocho Slums, Nairobi</div><div className="fci2">📞 +254 713 314 522</div><div className="fci2">📧 info@blessedtotransform.org</div><div style={{marginTop:14}}><div style={{fontSize:11,color:"rgba(255,255,255,.28)",fontWeight:700,letterSpacing:".1em",textTransform:"uppercase",marginBottom:6}}>M-Pesa Donation</div><div className="fci2">📱 Till No: 865368</div></div></div>
     </div>
     <div className="fbot"><span>© 2025 Blessed to Transform. All rights reserved. Registered NGO — Kenya.</span><span>Built with 💜 for the children of Korogocho</span></div>
   </footer>);
 }
 
-/* ─── ROOT ──────────────────────────────────────────────────────── */
-export default function App() {
+/* ─── LAYOUT WRAPPER ───────────────────────────────────────────── */
+export function Layout({ children }) {
   useReveal();
-  const scrollToDonate = () => document.getElementById("donate")?.scrollIntoView({ behavior: "smooth" });
   return (<>
     <style>{CSS}</style>
-    <Navbar onDonate={scrollToDonate} />
-    <Hero onDonate={scrollToDonate} />
-    <Ticker />
-    <Stats />
-    <About />
-    <Programs />
-    <Gallery />
-    <Videos />
-    <Founder />
-    <WhyUs />
-    <Partners />
-    <Donate />
-    <FAQ />
-    <Forms />
-    
-    <Footer onDonate={scrollToDonate} />
+    <Navbar />
+    {children}
+    <Footer />
   </>);
+}
+
+/* ─── EXPORTED SECTIONS ────────────────────────────────────────── */
+export { Hero, Ticker, Stats, About, Programs, Gallery, Videos, Founder, WhyUs, Partners, Donate, FAQ, Forms };
+
+/* ─── ROOT (Home page) ─────────────────────────────────────────── */
+export default function App() {
+  return (
+    <Layout>
+      <Hero />
+      <Ticker />
+      <Stats />
+    </Layout>
+  );
 }
