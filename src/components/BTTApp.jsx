@@ -805,7 +805,38 @@ function Partners() {
   </div></section>);
 }
 
-function Donate() {
+const TEAM_MEMBERS = [
+  { name: "Gladys Wanjiku", role: "Founder & Chairperson", emoji: "👩‍💼" },
+  { name: "Coming Soon", role: "Team Member", emoji: "🧑" },
+  { name: "Coming Soon", role: "Team Member", emoji: "🧑" },
+  { name: "Coming Soon", role: "Team Member", emoji: "🧑" },
+];
+
+function Team() {
+  return (
+    <section className="team-sec S" id="team">
+      <div className="W">
+        <div className="sec-head rv">
+          <div className="kicker center">Our People</div>
+          <h2 className="sh">Meet Our Team</h2>
+          <p className="sb">The passionate individuals behind Blessed to Transform — united by love for Korogocho's children.</p>
+        </div>
+        <div className="team-grid">
+          {TEAM_MEMBERS.map((m, i) => (
+            <div className={`team-card rv d${i + 1}`} key={m.name + i}>
+              <div className="team-placeholder">{m.emoji}</div>
+              <div className="team-info">
+                <h3>{m.name}</h3>
+                <p className="team-role">{m.role}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
   return(<section className="donate-sec" id="donate"><div className="donate-inner">
     <div className="kicker center">Support Our Work</div>
     <h2 className="sh">Be the Change</h2>
