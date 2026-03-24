@@ -12,6 +12,7 @@ import DonatePage from "./pages/DonatePage.tsx";
 import FaqPage from "./pages/FaqPage.tsx";
 import WhyPage from "./pages/WhyPage.tsx";
 import GetInvolvedPage from "./pages/GetInvolvedPage.tsx";
+import TeamPage from "./pages/TeamPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
