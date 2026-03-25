@@ -14,7 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      gallery_items: {
+        Row: {
+          description: string | null
+          display_order: number
+          id: string
+          image_url: string
+          title: string
+          uploaded_at: string
+        }
+        Insert: {
+          description?: string | null
+          display_order?: number
+          id?: string
+          image_url: string
+          title: string
+          uploaded_at?: string
+        }
+        Update: {
+          description?: string | null
+          display_order?: number
+          id?: string
+          image_url?: string
+          title?: string
+          uploaded_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
