@@ -839,6 +839,7 @@ function Team() {
   );
 }
 
+function Donate() {
   return(<section className="donate-sec" id="donate"><div className="donate-inner">
     <div className="kicker center">Support Our Work</div>
     <h2 className="sh">Be the Change</h2>
