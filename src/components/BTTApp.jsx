@@ -664,7 +664,6 @@ function Navbar() {
     </nav>
   );
 }
-}
 
 function Hero() {
   const navigate = useNavigate();
