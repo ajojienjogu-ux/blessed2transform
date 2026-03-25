@@ -7,6 +7,7 @@ import Index from "./pages/Index.tsx";
 import ProgramsPage from "./pages/ProgramsPage.tsx";
 import AboutPage from "./pages/AboutPage.tsx";
 import GalleryPage from "./pages/GalleryPage.tsx";
+import AdminPage from "./pages/AdminPage.tsx";
 import VideosPage from "./pages/VideosPage.tsx";
 import DonatePage from "./pages/DonatePage.tsx";
 import FaqPage from "./pages/FaqPage.tsx";
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/programs" element={<ProgramsPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="/videos" element={<VideosPage />} />
           <Route path="/donate" element={<DonatePage />} />
           <Route path="/faq" element={<FaqPage />} />
@@ -35,10 +37,5 @@ const App = () => (
           <Route path="/get-involved" element={<GetInvolvedPage />} />
           <Route path="/team" element={<TeamPage />} />
           <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
 
 export default App;
