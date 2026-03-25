@@ -1,8 +1,9 @@
-import { Layout, Programs, Partners } from '@/components/BTTApp';
+import { Layout, Programs, Gallery, Partners } from '@/components/BTTApp';
 
 const ProgramsPage = () => (
   <Layout>
     <Programs />
+    <Gallery />
     <Partners />
   </Layout>
 );
