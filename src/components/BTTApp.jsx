@@ -440,8 +440,8 @@ button{font-family:var(--fb)}
 .fm2{font-family:var(--fh);font-style:italic;color:rgba(247,37,133,.7);font-size:14px;margin-top:10px}
 .fcol h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.3);margin-bottom:16px}
 .fcol ul{list-style:none;display:flex;flex-direction:column;gap:10px}
-.fcol ul a{color:rgba(255,255,255,.5);font-size:14px;transition:color .2s;text-decoration:none}
-.fcol ul a:hover{color:rgba(247,37,133,.9)}
+.fcol ul a,.fcol ul span{color:rgba(255,255,255,.5);font-size:14px;transition:color .2s;text-decoration:none}
+.fcol ul a:hover,.fcol ul span:hover{color:rgba(247,37,133,.9)}
 .fci2{font-size:14px;color:rgba(255,255,255,.45);margin-bottom:8px;display:flex;align-items:center;gap:8px}
 .fbot{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.22);flex-wrap:wrap;gap:8px}
 .flogo{display:flex;align-items:center;gap:10px;font-family:var(--fh);font-size:16px;font-weight:800;color:#fff;text-decoration:none}
@@ -885,7 +885,7 @@ function Footer() {
       <div className="fcol"><h4>Programs</h4><ul>{["Health Programme","Education Programme","Economic Empowerment","Mental Health & Wellness"].map(p=><li key={p}><span style={{cursor:'pointer'}} onClick={()=>go('/programs')}>{p}</span></li>)}</ul></div>
       <div className="fcol"><h4>Contact</h4><div className="fci2">📍 Korogocho Slums, Nairobi</div><div className="fci2">📞 +254 713 314 522</div><div className="fci2">📧 info@blessedtotransform.org</div><div style={{marginTop:14}}><div style={{fontSize:11,color:"rgba(255,255,255,.28)",fontWeight:700,letterSpacing:".1em",textTransform:"uppercase",marginBottom:6}}>M-Pesa Donation</div><div className="fci2">📱 Till No: 865368</div></div></div>
     </div>
-    <div className="fbot"><span>© 2025 Blessed to Transform. All rights reserved. Registered NGO — Kenya.</span><span>Built with 💜 for the children of Korogocho</span></div>
+    <div className="fbot"><span>© 2026 Blessed to Transform. All rights reserved. Registered NGO — Kenya.</span><span>Built with 💜 for the children of Korogocho</span></div>
   </footer>);
 }
 
